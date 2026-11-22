@@ -286,6 +286,32 @@ hr#superGrosso1{
     font-size: 28px;
 }
 
+/*
+* Pré Formatação para os parágrafos pelo id
+*/
+
+p#p10left{
+    font-size: 10px;
+    text-align: left;
+    padding: 0px;
+    margin: 0px;
+}
+
+p#p12left{
+    font-size: 12px;
+    text-align: left;
+    padding: 0px;
+    margin: 0px;
+}
+
+p#p10leftverde{
+    font-size: 10px;
+    text-align: left;
+    padding: 0px;
+    margin: 0px;
+    color: green;
+}
+
 /*******************************************
 * Footer ( ver a utilidade )
 *******************************************/

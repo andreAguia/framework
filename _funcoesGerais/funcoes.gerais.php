@@ -849,6 +849,54 @@ function p($mensagem = null, $id = null, $class = null, $title = null) {
 
 ###########################################################
 
+function p2($mensagem = null, $id = null, $class = null, $title = null) {
+    /**
+     * Idêntico ao p com a diferenção que retorna a string e não executa o echo
+     *
+     * @syntax p2($mensagem, [$id], [$class], [$title]);
+     *
+     * @note Essa função chama a tag p do html.
+     *
+     * @param $mensagem string null A mensagem a ser exibida.
+     * @param $id       string null O id para o css.
+     * @param $class    string null A classe para o css.
+     * @param $title    string null A title do texto.
+     *
+     * @example exemplo.p.php
+     */
+    # Inicia a variável de retorno
+    $retorno = null;
+
+    if (empty($mensagem)) {
+        return null;
+    } else {
+        $retorno = "<p";
+
+        # id
+        if (!is_null($id)) {
+            $retorno .= " id='{$id}'";
+        }
+
+        # class
+        if (!is_null($class)) {
+            $retorno .= " class='{$class}'";
+        }
+
+        # title
+        if (!is_null($title)) {
+            $retorno .= " title='{$title}'";
+        }
+
+        # Mensagem
+        $retorno .= ">{$mensagem}</p>";
+
+        # Retorna
+        return $retorno;
+    }
+}
+
+###########################################################
+
 function titulo($mensagem = null, $title = null) {
     /**
      * Exibe um texto centralizado dentro de um painel com fundo azul escuro. Utilizado para títulos de páginas.
