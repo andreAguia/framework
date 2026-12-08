@@ -3356,3 +3356,38 @@ function mensagem($mensagem = null, $titulo = null, $subtitulo = null) {
     p($mensagem, 'f14', 'center');
     $callout->fecha();
 }
+
+###########################################################
+/*
+ * Retorna true ou false se a data está poróxima de chegar
+ * 
+ * @param $dataAlvo    - A data a ser analisada
+ * @param $diasLimite  - Os dias de limite da análise
+ * 
+ */
+
+function estaProximaDeChegar($dataAlvo, $diasLimite = 180) {
+
+    # Valida os parâmetros
+    if (empty($dataAlvo)) {
+        return null;
+    } else {
+        // Define o fuso horário (ajuste conforme sua necessidade)
+        $timezone = new DateTimeZone('America/Sao_Paulo');
+
+        // Passa o ano para o formato americano
+        $dataAlvo = date_to_bd($dataAlvo);
+
+        // Zera as horas (00:00:00) para comparar apenas os dias exatos
+        $hoje = new DateTime('today', $timezone);
+        $alvo = new DateTime($dataAlvo, $timezone);
+        $alvo->setTime(0, 0, 0);
+
+        // Calcula a diferença entre hoje e a data alvo
+        $diferenca = $hoje->diff($alvo);
+
+        // $diferenca->invert == 0 garante que a data não está no passado (é hoje ou futura)
+        // $diferenca->days retorna o número total absoluto de dias entre as datas
+        return ($diferenca->invert === 0 && $diferenca->days <= $diasLimite);
+    }
+}
